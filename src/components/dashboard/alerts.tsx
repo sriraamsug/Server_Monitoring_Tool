@@ -37,15 +37,29 @@ import {
 } from '@/components/ui/select';
 import { MoreHorizontal } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
-const alertsData = [
-  { metric: 'CPU Usage', condition: '> 90% for 5m', severity: 'critical' },
-  { metric: 'Memory Usage', condition: '> 85% for 10m', severity: 'high' },
-  { metric: 'Disk Space', condition: '< 10% free', severity: 'critical' },
-  { metric: 'Server Response Time', condition: '> 2s for 1m', severity: 'warning' },
-];
+import { useEffect, useState } from 'react';
+import { Skeleton } from '../ui/skeleton';
 
 export function Alerts() {
+  const [alerts, setAlerts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchAlerts() {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/alerts');
+        const data = await res.json();
+        setAlerts(data);
+      } catch (error) {
+        console.error("Failed to fetch alerts", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchAlerts();
+  }, []);
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -113,7 +127,15 @@ export function Alerts() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {alertsData.map((alert, index) => (
+            {loading && Array.from({ length: 4 }).map((_, i) => (
+              <TableRow key={i}>
+                <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+              </TableRow>
+            ))}
+            {!loading && alerts.map((alert, index) => (
               <TableRow key={index}>
                 <TableCell className="font-medium">{alert.metric}</TableCell>
                 <TableCell>{alert.condition}</TableCell>
