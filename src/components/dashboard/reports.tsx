@@ -29,7 +29,8 @@ export function Reports() {
     if (!date?.from || !date?.to) return;
     setLoading(true);
     setReportData(null);
-    // Simulate network delay
+    // In a real app, this would make a network request to your backend.
+    // We are using a timeout to simulate a network call.
     setTimeout(() => {
         setReportData(staticReportData);
         setLoading(false);
@@ -44,7 +45,7 @@ export function Reports() {
           <CardTitle>Historical Data Analysis</CardTitle>
           <CardDescription>Generate reports based on historical server performance.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-4">
+        <CardContent className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -79,7 +80,7 @@ export function Reports() {
               />
             </PopoverContent>
           </Popover>
-          <Button onClick={generateReport} disabled={loading}>
+          <Button onClick={generateReport} disabled={loading} className="w-full sm:w-auto">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Generate Report
           </Button>
@@ -94,14 +95,14 @@ export function Reports() {
 
       {reportData && (
         <Card>
-          <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
                 <CardTitle>Performance Report</CardTitle>
                 <CardDescription>
                     Summary for {date?.from && format(date.from, 'LLL dd, y')} - {date?.to && format(date.to, 'LLL dd, y')}
                 </CardDescription>
             </div>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="w-full sm:w-auto">
                 <Download className="mr-2 h-4 w-4" />
                 Download PDF
             </Button>

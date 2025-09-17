@@ -43,7 +43,8 @@ export function LogAnalyzer() {
     if (!logs) return;
     setIsLoading(true);
     setAnalysis('');
-    // Simulate network delay
+    // In a real app, this would make a network request to your backend.
+    // We are using a timeout to simulate a network call.
     setTimeout(() => {
       setAnalysis(staticAnalysis);
       setIsLoading(false);
@@ -51,7 +52,7 @@ export function LogAnalyzer() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle>Log Analysis Tool</CardTitle>
@@ -61,11 +62,11 @@ export function LogAnalyzer() {
           <div className="space-y-4">
             <Textarea
               placeholder={placeholderLogs}
-              className="h-96 resize-none font-mono text-xs"
+              className="h-80 sm:h-96 resize-none font-mono text-xs"
               value={logs}
               onChange={(e) => setLogs(e.target.value)}
             />
-            <Button onClick={handleAnalyze} disabled={isLoading || !logs}>
+            <Button onClick={handleAnalyze} disabled={isLoading || !logs} className="w-full sm:w-auto">
               {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Analyze Logs
             </Button>
@@ -80,7 +81,7 @@ export function LogAnalyzer() {
         </CardHeader>
         <CardContent>
           {isLoading && (
-            <div className="flex items-center justify-center h-96">
+            <div className="flex items-center justify-center h-80 sm:h-96">
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
                 <p className="text-muted-foreground">Analyzing your logs...</p>
@@ -88,12 +89,12 @@ export function LogAnalyzer() {
             </div>
           )}
           {!isLoading && !analysis && (
-            <div className="flex items-center justify-center h-96 border-2 border-dashed border-muted rounded-lg">
-              <p className="text-muted-foreground">Analysis will appear here.</p>
+            <div className="flex items-center justify-center h-80 sm:h-96 border-2 border-dashed border-muted rounded-lg">
+              <p className="text-center text-muted-foreground px-4">Analysis will appear here.</p>
             </div>
           )}
           {analysis && (
-            <ScrollArea className="h-96 rounded-md border p-4">
+            <ScrollArea className="h-80 sm:h-96 rounded-md border p-4">
               <p className="text-sm text-foreground whitespace-pre-wrap">{analysis}</p>
             </ScrollArea>
           )}

@@ -57,21 +57,21 @@ function StatCard({ title, value, change, icon: Icon }: { title: string; value: 
 
 export function Overview() {
   return (
-    <div className="grid gap-6">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 md:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard title="Uptime" value={stats.uptime?.value} change={stats.uptime?.change} icon={Server} />
         <StatCard title="CPU Usage" value={stats.cpu?.value} change={stats.cpu?.change} icon={Cpu} />
         <StatCard title="Memory Usage" value={stats.memory?.value} change={stats.memory?.change} icon={MemoryStick} />
         <StatCard title="Disk Usage" value={stats.disk?.value} change={stats.disk?.change} icon={Database} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Resource Utilization (Last 30 Mins)</CardTitle>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-[250px] w-full">
+            <ChartContainer config={chartConfig} className="h-[200px] sm:h-[250px] w-full">
               <ResponsiveContainer>
                 <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border) / 0.5)" />
@@ -90,7 +90,7 @@ export function Overview() {
             <CardTitle>Disk I/O (Last 30 Mins)</CardTitle>
           </CardHeader>
           <CardContent>
-             <ChartContainer config={chartConfig} className="h-[250px] w-full">
+             <ChartContainer config={chartConfig} className="h-[200px] sm:h-[250px] w-full">
               <ResponsiveContainer>
                 <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border) / 0.5)" />

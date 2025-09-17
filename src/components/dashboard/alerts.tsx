@@ -48,7 +48,7 @@ const alerts = [
 export function Alerts() {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle>Alerting Rules</CardTitle>
           <CardDescription>Manage thresholds for critical server events.</CardDescription>
