@@ -23,19 +23,16 @@ export function Reports() {
     setLoading(true);
     setReportData(null);
     
-    const fromDate = format(date.from, 'yyyy-MM-dd');
-    const toDate = format(date.to, 'yyyy-MM-dd');
-
-    try {
-      const response = await fetch(`/api/report?from=${fromDate}&to=${toDate}`);
-      const data = await response.json();
-      setReportData(data);
-    } catch (error) {
-      console.error('Failed to fetch report:', error);
-      // Handle error state in UI if needed
-    } finally {
-      setLoading(false);
-    }
+    // Simulate fetching data
+    setTimeout(() => {
+        setReportData({
+            avgCpuUsage: '38.5%',
+            peakMemoryUsage: '72.1%',
+            totalDowntime: '2m 15s',
+            summary: `Overall server performance was stable during the selected period. A CPU spike was observed. Recommend investigating associated processes.`
+        });
+        setLoading(false);
+    }, 1500);
   }
 
 
