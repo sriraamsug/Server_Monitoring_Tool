@@ -106,7 +106,7 @@ export function Reports() {
             </Button>
           </CardHeader>
           <CardContent>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
                 <div className="p-4 bg-card rounded-lg border">
                     <h4 className="text-sm font-medium text-muted-foreground">Average CPU Usage</h4>
                     <p className="text-2xl font-bold">{reportData.avgCpuUsage}</p>
