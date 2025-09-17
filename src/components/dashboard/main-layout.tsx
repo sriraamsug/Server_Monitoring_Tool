@@ -12,6 +12,7 @@ import {
   SidebarProvider,
   SidebarInset,
   SidebarTrigger,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Overview } from '@/components/dashboard/overview';
 import { Alerts } from '@/components/dashboard/alerts';
@@ -20,9 +21,15 @@ import { LogAnalyzer } from '@/components/dashboard/log-analyzer';
 
 type View = 'dashboard' | 'alerts' | 'reports' | 'logs';
 
-export function MainLayout() {
+function Menu() {
   const [activeView, setActiveView] = useState<View>('dashboard');
+  const { setOpenMobile } = useSidebar();
 
+  const handleMenuClick = (view: View) => {
+    setActiveView(view);
+    setOpenMobile(false); // Close mobile sidebar on selection
+  };
+  
   const renderView = () => {
     switch (activeView) {
       case 'dashboard':
@@ -46,7 +53,7 @@ export function MainLayout() {
   ];
 
   return (
-    <SidebarProvider>
+    <>
       <Sidebar>
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2">
@@ -61,7 +68,7 @@ export function MainLayout() {
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.id}>
                 <SidebarMenuButton
-                  onClick={() => setActiveView(item.id as View)}
+                  onClick={() => handleMenuClick(item.id as View)}
                   isActive={activeView === item.id}
                   tooltip={{ children: item.label }}
                 >
@@ -75,13 +82,22 @@ export function MainLayout() {
       </Sidebar>
       <SidebarInset>
         <header className="flex h-14 items-center gap-4 border-b bg-card/50 px-6">
-            <SidebarTrigger className="md:hidden" />
-            <h2 className="text-lg font-semibold capitalize tracking-wide">{activeView === 'logs' ? 'Log Analysis' : activeView}</h2>
+          <SidebarTrigger className="md:hidden" />
+          <h2 className="text-lg font-semibold capitalize tracking-wide">
+            {activeView === 'logs' ? 'Log Analysis' : activeView}
+          </h2>
         </header>
-        <main className="flex-1 overflow-auto p-4 md:p-6">
-          {renderView()}
-        </main>
+        <main className="flex-1 overflow-auto p-4 md:p-6">{renderView()}</main>
       </SidebarInset>
+    </>
+  );
+}
+
+
+export function MainLayout() {
+  return (
+    <SidebarProvider>
+        <Menu />
     </SidebarProvider>
   );
 }
