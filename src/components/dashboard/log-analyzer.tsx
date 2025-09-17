@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Loader2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { analyzeLogs } from '@/ai/flows/log-anomaly-detection';
 
 const placeholderLogs = `[2024-08-15 10:00:01] INFO: Server startup sequence initiated.
 [2024-08-15 10:00:05] INFO: Database connection successful.
@@ -18,37 +19,24 @@ const placeholderLogs = `[2024-08-15 10:00:01] INFO: Server startup sequence ini
 ...
 `;
 
-const staticAnalysis = `Summary of Log Analysis:
-
-1.  **High Memory Usage:** A warning was triggered at 10:01:23 for memory usage reaching 85%. This could indicate a memory leak or a need for resource optimization.
-
-2.  **API Timeout:** An error occurred at 10:03:00 where a request to /api/data timed out. This suggests a potential performance bottleneck in the backend service handling that endpoint.
-
-3.  **Security Alert:** A security event was logged at 10:03:06. User 'guest' attempted to access the /admin route and was appropriately blocked. This indicates that security measures are in place and working, but login attempt patterns should be monitored.
-
-4.  **High CPU Load:** A warning for a high CPU load average of 4.5 was noted at 10:04:30. This, combined with the memory warning, suggests the server might be under-provisioned for its current workload.
-
-**Recommendations:**
-- Investigate the memory usage warning to rule out a memory leak.
-- Profile the /api/data endpoint to identify the cause of the timeout.
-- Review access logs to see if the attempt on /admin was isolated or part of a larger pattern.`;
-
-
 export function LogAnalyzer() {
   const [logs, setLogs] = useState('');
   const [analysis, setAnalysis] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  function handleAnalyze() {
+  async function handleAnalyze() {
     if (!logs) return;
     setIsLoading(true);
     setAnalysis('');
-    // In a real app, this would make a network request to your backend.
-    // We are using a timeout to simulate a network call.
-    setTimeout(() => {
-      setAnalysis(staticAnalysis);
+    try {
+      const result = await analyzeLogs({ logs });
+      setAnalysis(result.summary);
+    } catch (error) {
+      console.error('Error analyzing logs:', error);
+      setAnalysis('An error occurred during analysis. Please try again.');
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   }
 
   return (
@@ -56,7 +44,7 @@ export function LogAnalyzer() {
       <Card>
         <CardHeader>
           <CardTitle>Log Analysis Tool</CardTitle>
-          <CardDescription>Paste server logs below to get a static analysis.</CardDescription>
+          <CardDescription>Paste server logs below to get an AI-powered analysis.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">

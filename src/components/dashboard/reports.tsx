@@ -10,13 +10,6 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { type DateRange } from 'react-day-picker';
 
-const staticReportData = {
-    avgCpuUsage: '38.5%',
-    peakMemoryUsage: '72.1%',
-    totalDowntime: '2m 15s',
-    summary: `Overall server performance was stable during the selected period. A CPU spike was observed. Recommend investigating associated processes.`
-};
-
 export function Reports() {
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(new Date().setDate(new Date().getDate() - 7)),
@@ -25,16 +18,24 @@ export function Reports() {
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
-  function generateReport() {
+  async function generateReport() {
     if (!date?.from || !date?.to) return;
     setLoading(true);
     setReportData(null);
-    // In a real app, this would make a network request to your backend.
-    // We are using a timeout to simulate a network call.
-    setTimeout(() => {
-        setReportData(staticReportData);
-        setLoading(false);
-    }, 1000);
+    
+    const fromDate = format(date.from, 'yyyy-MM-dd');
+    const toDate = format(date.to, 'yyyy-MM-dd');
+
+    try {
+      const response = await fetch(`/api/report?from=${fromDate}&to=${toDate}`);
+      const data = await response.json();
+      setReportData(data);
+    } catch (error) {
+      console.error('Failed to fetch report:', error);
+      // Handle error state in UI if needed
+    } finally {
+      setLoading(false);
+    }
   }
 
 
