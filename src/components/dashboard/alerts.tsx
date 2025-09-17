@@ -55,7 +55,7 @@ export function Alerts() {
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button>Add New Rule</Button>
+            <Button className="w-full sm:w-auto">Add New Rule</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
@@ -65,8 +65,8 @@ export function Alerts() {
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="metric" className="text-right">Metric</Label>
+              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
+                <Label htmlFor="metric" className="sm:text-right">Metric</Label>
                 <Select>
                     <SelectTrigger className="col-span-3">
                         <SelectValue placeholder="Select a metric" />
@@ -78,12 +78,12 @@ export function Alerts() {
                     </SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="threshold" className="text-right">Threshold</Label>
+              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
+                <Label htmlFor="threshold" className="sm:text-right">Threshold</Label>
                 <Input id="threshold" placeholder="e.g., > 90%" className="col-span-3" />
               </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="severity" className="text-right">Severity</Label>
+              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
+                <Label htmlFor="severity" className="sm:text-right">Severity</Label>
                 <Select>
                     <SelectTrigger className="col-span-3">
                         <SelectValue placeholder="Select severity" />
