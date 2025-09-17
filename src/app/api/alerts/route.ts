@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-    // In a real application, you would fetch this data from your backend
+    // This is mock data. In a real application, you would fetch this from your Python backend.
     const alertsData = [
         { metric: 'CPU Usage', condition: '> 90% for 5m', severity: 'critical' },
         { metric: 'Memory Usage', condition: '> 85% for 10m', severity: 'high' },

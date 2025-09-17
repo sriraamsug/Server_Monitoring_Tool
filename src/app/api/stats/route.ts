@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-  // In a real application, you would fetch this data from your backend
+  // This is mock data. In a real application, you would fetch this from your Python backend.
   const data = {
     uptime: { value: '99.98%', change: '+0.02%' },
     cpu: { value: '42%', change: '-5%' },

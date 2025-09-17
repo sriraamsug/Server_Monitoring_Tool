@@ -9,7 +9,13 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { type DateRange } from 'react-day-picker';
-import { Skeleton } from '../ui/skeleton';
+
+const staticReportData = {
+    avgCpuUsage: '38.5%',
+    peakMemoryUsage: '72.1%',
+    totalDowntime: '2m 15s',
+    summary: `Overall server performance was stable during the selected period. A CPU spike was observed. Recommend investigating associated processes.`
+};
 
 export function Reports() {
   const [date, setDate] = useState<DateRange | undefined>({
@@ -19,21 +25,15 @@ export function Reports() {
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
-  async function generateReport() {
+  function generateReport() {
     if (!date?.from || !date?.to) return;
     setLoading(true);
     setReportData(null);
-    try {
-      const from = date.from.toISOString();
-      const to = date.to.toISOString();
-      const res = await fetch(`/api/report?from=${from}&to=${to}`);
-      const data = await res.json();
-      setReportData(data);
-    } catch (error) {
-      console.error("Failed to generate report", error);
-    } finally {
-      setLoading(false);
-    }
+    // Simulate network delay
+    setTimeout(() => {
+        setReportData(staticReportData);
+        setLoading(false);
+    }, 1000);
   }
 
 
@@ -87,20 +87,9 @@ export function Reports() {
       </Card>
       
       {loading && (
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-1/3" />
-            <Skeleton className="h-4 w-1/2" />
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-3">
-              <Skeleton className="h-24" />
-              <Skeleton className="h-24" />
-              <Skeleton className="h-24" />
-            </div>
-            <Skeleton className="mt-4 h-16" />
-          </CardContent>
-        </Card>
+        <div className="flex items-center justify-center p-8">
+            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
       )}
 
       {reportData && (

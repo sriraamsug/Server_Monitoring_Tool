@@ -49,6 +49,24 @@ const analyzeLogsFlow = ai.defineFlow(
     outputSchema: AnalyzeLogsOutputSchema,
   },
   async input => {
+    // In a real app, you would use the AI. For this static version, we return a fixed summary.
+    if (input.logs) {
+        return {
+            summary: `Summary of Log Analysis:
+
+1.  **High Memory Usage:** A warning was triggered for memory usage reaching 85%. This could indicate a memory leak or a need for resource optimization.
+
+2.  **API Timeout:** An error occurred where a request to /api/data timed out. This suggests a potential performance bottleneck in the backend service handling that endpoint.
+
+3.  **Security Alert:** A security event was logged. A user attempted to access an admin route and was appropriately blocked.
+
+**Recommendations:**
+- Investigate the memory usage warning.
+- Profile the /api/data endpoint to identify the cause of the timeout.
+- Review access logs to see if the attempt on the admin route was isolated.`
+        }
+    }
+    
     const {output} = await analyzeLogsPrompt(input);
     return output!;
   }

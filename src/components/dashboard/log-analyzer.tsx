@@ -1,21 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { analyzeLogs } from '@/ai/flows/log-anomaly-detection';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
-
-const logSchema = z.object({
-  logs: z.string().min(50, 'Please enter at least 50 characters of logs to analyze.'),
-});
 
 const placeholderLogs = `[2024-08-15 10:00:01] INFO: Server startup sequence initiated.
 [2024-08-15 10:00:05] INFO: Database connection successful.
@@ -28,34 +18,36 @@ const placeholderLogs = `[2024-08-15 10:00:01] INFO: Server startup sequence ini
 ...
 `;
 
+const staticAnalysis = `Summary of Log Analysis:
+
+1.  **High Memory Usage:** A warning was triggered at 10:01:23 for memory usage reaching 85%. This could indicate a memory leak or a need for resource optimization.
+
+2.  **API Timeout:** An error occurred at 10:03:00 where a request to /api/data timed out. This suggests a potential performance bottleneck in the backend service handling that endpoint.
+
+3.  **Security Alert:** A security event was logged at 10:03:06. User 'guest' attempted to access the /admin route and was appropriately blocked. This indicates that security measures are in place and working, but login attempt patterns should be monitored.
+
+4.  **High CPU Load:** A warning for a high CPU load average of 4.5 was noted at 10:04:30. This, combined with the memory warning, suggests the server might be under-provisioned for its current workload.
+
+**Recommendations:**
+- Investigate the memory usage warning to rule out a memory leak.
+- Profile the /api/data endpoint to identify the cause of the timeout.
+- Review access logs to see if the attempt on /admin was isolated or part of a larger pattern.`;
+
+
 export function LogAnalyzer() {
+  const [logs, setLogs] = useState('');
   const [analysis, setAnalysis] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
 
-  const form = useForm<z.infer<typeof logSchema>>({
-    resolver: zodResolver(logSchema),
-    defaultValues: {
-      logs: '',
-    },
-  });
-
-  async function onSubmit(data: z.infer<typeof logSchema>) {
+  function handleAnalyze() {
+    if (!logs) return;
     setIsLoading(true);
     setAnalysis('');
-    try {
-      const result = await analyzeLogs({ logs: data.logs });
-      setAnalysis(result.summary);
-    } catch (error) {
-      console.error('Log analysis failed:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Analysis Failed',
-        description: 'Could not analyze logs. Please try again later.',
-      });
-    } finally {
+    // Simulate network delay
+    setTimeout(() => {
+      setAnalysis(staticAnalysis);
       setIsLoading(false);
-    }
+    }, 1000);
   }
 
   return (
@@ -63,34 +55,21 @@ export function LogAnalyzer() {
       <Card>
         <CardHeader>
           <CardTitle>Log Analysis Tool</CardTitle>
-          <CardDescription>Paste server logs below to get an AI-powered analysis.</CardDescription>
+          <CardDescription>Paste server logs below to get a static analysis.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="logs"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="sr-only">Server Logs</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={placeholderLogs}
-                        className="h-96 resize-none font-mono text-xs"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                Analyze Logs
-              </Button>
-            </form>
-          </Form>
+          <div className="space-y-4">
+            <Textarea
+              placeholder={placeholderLogs}
+              className="h-96 resize-none font-mono text-xs"
+              value={logs}
+              onChange={(e) => setLogs(e.target.value)}
+            />
+            <Button onClick={handleAnalyze} disabled={isLoading || !logs}>
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              Analyze Logs
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
