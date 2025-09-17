@@ -74,7 +74,7 @@ export function Reports() {
                 defaultMonth={date?.from}
                 selected={date}
                 onSelect={setDate}
-                numberOfMonths={2}
+                numberOfMonths={1}
               />
             </PopoverContent>
           </Popover>
@@ -107,15 +107,15 @@ export function Reports() {
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-3">
-                <div className="p-4 bg-accent/30 rounded-lg">
+                <div className="p-4 bg-card rounded-lg border">
                     <h4 className="text-sm font-medium text-muted-foreground">Average CPU Usage</h4>
                     <p className="text-2xl font-bold">{reportData.avgCpuUsage}</p>
                 </div>
-                 <div className="p-4 bg-accent/30 rounded-lg">
+                 <div className="p-4 bg-card rounded-lg border">
                     <h4 className="text-sm font-medium text-muted-foreground">Peak Memory Usage</h4>
                     <p className="text-2xl font-bold">{reportData.peakMemoryUsage}</p>
                 </div>
-                 <div className="p-4 bg-accent/30 rounded-lg">
+                 <div className="p-4 bg-card rounded-lg border">
                     <h4 className="text-sm font-medium text-muted-foreground">Total Downtime</h4>
                     <p className="text-2xl font-bold">{reportData.totalDowntime}</p>
                 </div>

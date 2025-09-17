@@ -65,10 +65,10 @@ export function Alerts() {
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
-                <Label htmlFor="metric" className="sm:text-right">Metric</Label>
+              <div className="grid w-full items-center gap-2">
+                <Label htmlFor="metric">Metric</Label>
                 <Select>
-                    <SelectTrigger className="col-span-3">
+                    <SelectTrigger>
                         <SelectValue placeholder="Select a metric" />
                     </SelectTrigger>
                     <SelectContent>
@@ -78,14 +78,14 @@ export function Alerts() {
                     </SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
-                <Label htmlFor="threshold" className="sm:text-right">Threshold</Label>
-                <Input id="threshold" placeholder="e.g., > 90%" className="col-span-3" />
+              <div className="grid w-full items-center gap-2">
+                <Label htmlFor="threshold">Threshold</Label>
+                <Input id="threshold" placeholder="e.g., > 90%" />
               </div>
-              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-4 sm:gap-4">
-                <Label htmlFor="severity" className="sm:text-right">Severity</Label>
+              <div className="grid w-full items-center gap-2">
+                <Label htmlFor="severity">Severity</Label>
                 <Select>
-                    <SelectTrigger className="col-span-3">
+                    <SelectTrigger>
                         <SelectValue placeholder="Select severity" />
                     </SelectTrigger>
                     <SelectContent>
